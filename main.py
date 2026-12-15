@@ -35,7 +35,7 @@ Musk's political activities, views, and statements have made him a polarizing fi
         model="gpt-6-luna",
         temperature=1,
         reasoning_effort="none",
-        output_version="responses/v1",
+        # output_version="responses/v1",
     )
     chain = summary_prompt_template | llm
 
