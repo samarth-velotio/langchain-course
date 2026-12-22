@@ -9,6 +9,7 @@ from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
+from tavily import TavilyClient
 
 
 class Source(BaseModel):
@@ -32,6 +33,16 @@ llm = ChatOpenAI(
     reasoning_effort="none",
     # output_version="responses/v1",
 )
+
+@tool
+def search(query: str) -> str:
+    """Search the web for information"""
+
+    tavily_client = TavilyClient()
+    response = tavily_client.search(query)
+    return response
+
+# tools = [search]
 tools = [TavilySearch()]
 agent = create_agent(model=llm, tools=tools, response_format=AgentResponse)
 
