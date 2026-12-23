@@ -226,3 +226,5 @@ __marimo__/
 
 .cursorindexingignore
 .specstory/**
+# Local vector store
+.chroma/
