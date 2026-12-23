@@ -225,6 +225,9 @@ __marimo__/
 .streamlit/secrets.toml
 
 .cursorindexingignore
-.specstory/**
+
+# SpecStory local history
+.specstory/
+
 # Local vector store
 .chroma/
